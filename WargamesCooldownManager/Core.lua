@@ -47,7 +47,7 @@ A.DEFAULTS = {
 	unido = true, distribucion = "piramide", ancho = 280, sepFilas = 3, sepIconos = 3, extraFila = 0,
 	pos = { "CENTER", "CENTER", 0, -140 },
 	-- aspecto
-	skin = "cristal", acento = "oro", fuente = "Fonts\\FRIZQT__.TTF", contorno = "OUTLINE",
+	skin = "cristal", acento = "oro", fuente = "Fonts\\FRIZQT__.TTF", contorno = "OUTLINE", multLetra = 1,
 	estiloBrillo = "pulso", colorBrillo = { 1, 0.85, 0.3 }, tamBrillo = 0.38, velocidadPulso = 4,
 	skinsPropios = {},     -- skins creados por el jugador (clave "propio:n")
 	-- números y avisos

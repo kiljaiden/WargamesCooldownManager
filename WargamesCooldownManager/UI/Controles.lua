@@ -157,6 +157,21 @@ function F:Opciones(texto, items, get, set, anchoBoton)
 	return botones
 end
 
+-- Elegir de una lista larga (fuentes, texturas) con dos flechas. lista() -> { { valor, nombre }, ... }
+function F:Rueda(texto, lista, get, set)
+	local t = T:Texto(self.padre, 11); t:SetPoint("TOPLEFT", self.x, -self.y); t:SetText(texto)
+	self.y = self.y + 15
+	local f, ctl = self, {}
+	local n = T:Texto(self.padre, 11, "oro"); n:SetPoint("TOPLEFT", self.x + 28, -self.y - 4); n:SetWidth(self.w - 58); n:SetHeight(13); n:SetJustifyH("CENTER")
+	local function Donde(l) local v = get(); for i, o in ipairs(l) do if o[1] == v then return i end end end
+	local function Mueve(d) local l = lista(); local i = (((Donde(l) or 1) - 1 + d) % #l) + 1; set(l[i][1]); f:Cambio() end
+	local a = Co.Chip(self.padre, "<", 24, 20); a:SetPoint("TOPLEFT", self.x, -self.y); a:SetScript("OnClick", function() Mueve(-1) end)
+	local b = Co.Chip(self.padre, ">", 24, 20); b:SetPoint("TOPLEFT", self.x + self.w - 28, -self.y); b:SetScript("OnClick", function() Mueve(1) end)
+	function ctl:Leer() local l = lista(); local i = Donde(l); n:SetText(i and l[i][2] or tostring(get() or ""):match("([^\\/]+)$") or "") end
+	self.ctl[#self.ctl + 1] = ctl
+	self.y = self.y + 27
+end
+
 -- Muestras de color: claves de A.Skins.COLORES (y "clase")
 function F:Colores(texto, claves, get, set)
 	if texto then

@@ -119,7 +119,7 @@ function S:Acento() return S.Color(A.db.acento, S.COLORES.oro) end
 
 function S.Fuente(fs, tam, contorno)
 	local c = contorno or A.db.contorno or "OUTLINE"
-	fs:SetFont(A.db.fuente or "Fonts\\FRIZQT__.TTF", math.max(6, math.floor(tam)), c ~= "NONE" and c or "")
+	fs:SetFont(A.db.fuente or "Fonts\\FRIZQT__.TTF", math.max(6, math.floor(tam * (A.db.multLetra or 1) + 0.01)), c ~= "NONE" and c or "")
 end
 
 -- ---------------------------------------------------------------- iconos
@@ -258,4 +258,25 @@ function S:Barra(b)
 	b.sombra:ClearAllPoints()
 	b.sombra:SetPoint("TOPLEFT", -6, 6); b.sombra:SetPoint("BOTTOMRIGHT", 6, -6)
 	if sk.sombra then b.sombra:Show() else b.sombra:Hide() end
+end
+
+-- Registro común de estilo (lo administra JaidenUI+). "" y 1 son los valores de serie.
+do
+	local E = _G.WargamesEstilo or {}; _G.WargamesEstilo = E; E.addons = E.addons or {}
+	E.addons[A.ADDON or "WargamesCooldownManager"] = {
+		claves = function() return { font = true, letra = true, barra = true, escala = true } end,
+		leer = function()
+			local d = A.db; if not d then return end
+			local b = d.texturaBarra
+			return { font = d.fuente ~= A.DEFAULTS.fuente and d.fuente or "", letra = d.multLetra or 1, barra = b ~= A.DEFAULTS.texturaBarra and b or "", escala = d.escala or 1 }
+		end,
+		poner = function(t)
+			local d = A.db; if not d then return end
+			if t.font then d.fuente = t.font ~= "" and t.font or A.DEFAULTS.fuente end
+			if t.barra then d.texturaBarra = t.barra ~= "" and t.barra or A.DEFAULTS.texturaBarra end
+			if t.letra then d.multLetra = t.letra end
+			if t.escala then d.escala = t.escala end
+			A:Aplicar()
+		end,
+	}
 end

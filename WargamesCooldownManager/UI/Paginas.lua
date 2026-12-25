@@ -566,9 +566,17 @@ Pg.skins = function(p)
 	f1:Deslizador("Tamaño del brillo", 0.1, 0.8, 0.02, function() return A.db.tamBrillo end, function(v) A.db.tamBrillo = v end)
 	f1:Deslizador("Velocidad del latido", 1, 12, 0.5, function() return A.db.velocidadPulso end, function(v) A.db.velocidadPulso = v end)
 	local f2 = Co.Form(p, 390, yb, 340)
-	local fuentes = {}
-	for _, x in ipairs(S.FUENTES) do fuentes[#fuentes + 1] = { x[1], x[2] } end
-	f2:Opciones("Letra de los números", fuentes, function() return A.db.fuente end, function(v) A.db.fuente = v end, 110)
+	-- las del juego y todas las de SharedMedia
+	local function Medios(tipo, base, k)
+		return function()
+			local l, ya, LSM = {}, {}, LibStub and LibStub("LibSharedMedia-3.0", true)
+			for _, x in ipairs(base) do l[#l + 1] = { x[1], x[2] }; ya[(x[k]):lower()] = true end
+			for _, n in ipairs(LSM and LSM:List(tipo) or {}) do local r = LSM:Fetch(tipo, n); if r and not ya[r:lower()] then ya[r:lower()] = true; l[#l + 1] = { r, n } end end
+			return l
+		end
+	end
+	f2:Rueda("Letra de los números", Medios("font", S.FUENTES, 1), function() return A.db.fuente end, function(v) A.db.fuente = v end)
+	f2:Deslizador("Tamaño de la letra", 0.7, 1.6, 0.05, function() return A.db.multLetra or 1 end, function(v) A.db.multLetra = v end)
 	f2:Opciones("Contorno", { { "OUTLINE", "Fino" }, { "THICKOUTLINE", "Grueso" }, { "NONE", "Sin contorno" } },
 		function() return A.db.contorno end, function(v) A.db.contorno = v end, 110)
 	f2:Deslizador("Intensidad del neón", 0, 1, 0.05, function() return A.db.alfaNeon end, function(v) A.db.alfaNeon = v end)
