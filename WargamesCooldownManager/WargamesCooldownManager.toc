@@ -1,0 +1,31 @@
+## Interface: 30300
+## Title: |cffd4a017Wargames|r Cooldown Manager
+## Notes: Gestor de reutilizaciones: tus habilidades, beneficios, procs y objetos en un bloque con skins, distribuciones y para compartir.
+## Notes-esES: Gestor de reutilizaciones: tus habilidades, beneficios, procs y objetos en un bloque con skins, distribuciones y para compartir.
+## Notes-esMX: Gestor de reutilizaciones: tus habilidades, beneficios, procs y objetos en un bloque con skins, distribuciones y para compartir.
+## Author: Don Arequipa - Líder de la Comunidad Wargames
+## X-License: Todos los derechos reservados (ver LICENCIA.txt)
+## X-Copyright: Copyright (c) 2026 Don Arequipa - Líder de la Comunidad Wargames
+## X-Dedicatoria: Creado por Don Arequipa - Líder de la Comunidad Wargames
+## Version: 1.0.1
+## IconTexture: Interface\AddOns\WargamesCooldownManager\Media\Logo
+## SavedVariables: WargamesCDMDB
+
+Canal.lua
+Core.lua
+Data\Clases.lua
+Data\Procs.lua
+Motor\Listas.lua
+Motor\Skins.lua
+Motor\Distribuciones.lua
+Motor\Barras.lua
+Motor\Iconos.lua
+Compartir\Codec.lua
+Compartir\Paquetes.lua
+Compartir\Red.lua
+UI\Tema.lua
+UI\Controles.lua
+UI\Ventana.lua
+UI\Paginas.lua
+UI\Dialogos.lua
+UI\Minimapa.lua

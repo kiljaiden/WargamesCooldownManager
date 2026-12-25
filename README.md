@@ -9,7 +9,7 @@ Reúne en un solo bloque lo que necesitas ver en combate: habilidades, beneficio
 ![versión](https://img.shields.io/badge/versión-1.0.1-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
 
 > [!NOTE]
-> Los archivos de descarga se subirán pronto. Esta página ya explica todo lo que ofrece el addon.
+> **[Descargar la versión 1.0.1](https://github.com/kiljaiden/WargamesCooldownManager/releases/latest)**
 
 ## Funciones
 
@@ -51,7 +51,7 @@ Reúne en un solo bloque lo que necesitas ver en combate: habilidades, beneficio
 
 ## Instalación
 
-1. Descarga el archivo cuando esté disponible y descomprímelo.
+1. Descarga el ZIP de la [última versión](https://github.com/kiljaiden/WargamesCooldownManager/releases/latest) y descomprímelo.
 2. Copia la carpeta en `World of Warcraft/Interface/AddOns`:
    - `WargamesCooldownManager`
 3. Reinicia el juego y activa el addon en la pantalla de personajes.
