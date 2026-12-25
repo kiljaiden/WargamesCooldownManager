@@ -170,6 +170,16 @@ A:On("ADDON_LOADED", function(_, nombre)
 	if nombre ~= ADDON then return end
 	WargamesCDMDB = WargamesCDMDB or {}
 	A.db = A.Rellenar(WargamesCDMDB, A.DEFAULTS)
+	-- perfiles: aspecto, filas, posiciones y barras. Las habilidades van por personaje y no cambian con el perfil
+	ns.Perfiles:Init({ addon = ADDON, db = A.db, serie = A.DEFAULTS,
+		fuera = { skinsPropios = true, distPropias = true, plantillas = true, recibidos = true, publicados = true, aceptar = true,
+			minimapa = true, ventana = true, personajes = true, vistoBienvenida = true },
+		extra = function(k, v, Limpiar)
+			if k == "acento" and type(v) == "table" then return Limpiar(v, { 1, 0.82, 0 }) end
+			if (k == "skin" or k == "distribucion") and type(v) == "string" and v:find(":") then return A.DEFAULTS[k] end   -- los propios no viajan
+		end,
+		aplicar = function() A.Rellenar(A.db, A.DEFAULTS); A:Aplicar(); if A.RefrescarVentana then A:RefrescarVentana() end end })
+	A.Perfiles = ns.Perfiles
 end)
 
 A:On("PLAYER_LOGIN", function()
@@ -193,15 +203,20 @@ SLASH_WARGAMESCDM1 = "/wcdm"
 SLASH_WARGAMESCDM2 = "/cdm"
 SLASH_WARGAMESCDM3 = "/gestorcd"
 SlashCmdList["WARGAMESCDM"] = function(msg)
-	msg = A.Trim(msg):lower()
+	local original = A.Trim(msg)
+	msg = original:lower()
 	if msg == "mover" then A.Iconos:Desbloquear(not A.desbloqueado)
 	elseif msg == "on" or msg == "off" then
 		A.db.activo = msg == "on"; A:Aplicar(); A:Print(A.db.activo and "activado." or "desactivado.")
 	elseif msg == "importar" then A:AbrirImportar()
 	elseif msg == "exportar" then A:AbrirExportar()
 	elseif msg == "quien" or msg == "quién" then A.Red:Buscar(true)
+	elseif msg:match("^perfil") then
+		local n = A.Trim(original:sub(7))
+		if n == "" then A:Print("perfil «" .. A.Perfiles:Actual() .. "». Tienes: " .. table.concat(A.Perfiles:Lista(), ", ") .. ".")
+		else local ok, e = A.Perfiles:Usar(n); A:Print(ok and ("perfil «" .. n .. "» puesto.") or (e .. ".")) end
 	elseif msg == "reset" then A.Iconos:Reubicar(); A:Print("posiciones por defecto.")
 	elseif msg == "ayuda" then
-		A:Print("/wcdm abre el gestor · /wcdm mover · /wcdm on|off · /wcdm importar · /wcdm exportar · /wcdm quien · /wcdm reset")
+		A:Print("/wcdm abre el gestor · /wcdm mover · /wcdm on|off · /wcdm importar · /wcdm exportar · /wcdm quien · /wcdm perfil [nombre] · /wcdm reset")
 	else A:Abrir() end
 end

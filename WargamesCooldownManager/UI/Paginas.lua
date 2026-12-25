@@ -849,6 +849,58 @@ Pg.enviar = function(p)
 	end
 end
 
+-- ================================================================= perfiles
+
+Pg.perfiles = function(p)
+	local Pf = A.Perfiles
+	Cabecera(p, "Interface\\Icons\\INV_Misc_Note_02", "Perfiles",
+		"Cada personaje usa el suyo: aspecto, filas, sitios y barras. Tus habilidades van por personaje y no cambian.")
+	local elegido
+	local lista = A.ListaSimple(p, 12, 32)
+	lista:SetPoint("TOPLEFT", 12, -60); lista:SetWidth(350)
+	local function Refrescar()
+		local d = {}
+		for _, n in ipairs(Pf:Lista()) do
+			local c = Pf:Cuantos(n)
+			d[#d + 1] = { n = n, texto = n, icono = "Interface\\Icons\\INV_Misc_Note_0" .. (n == Pf:Actual() and 2 or 1),
+				sub = n == Pf:Actual() and "|cff55dd55en uso|r" or c > 0 and (c .. (c == 1 and " personaje" or " personajes")) or "" }
+			if n == elegido then lista.elegido = #d end
+		end
+		if not elegido then lista.elegido = nil end
+		lista:Poner(d)
+	end
+	lista.alElegir = function(_, d) elegido = d.n end
+	local function Hacer(ok, e) if not ok and e then A:Print(e .. ".") end; Refrescar() end
+	local f1 = Co.Form(p, 12, 60 + 12 * 32 + 20, 350)
+	f1:Botones({
+		{ "Usar", function() if elegido then Hacer(Pf:Usar(elegido)) end end, "rojo" },
+		{ "Borrar", function() if elegido then local ok, e = Pf:Borrar(elegido); if ok then elegido = nil end; Hacer(ok, e) end end },
+		{ "De serie", function() Pf:DeSerie(); Refrescar() end },
+	})
+	local f2 = Co.Form(p, 380, 52, 350)
+	f2:Titulo("Perfil nuevo", "Empieza con lo que tienes ahora.")
+	local nombre = Caja(p, 220, "Nombre del perfil"); nombre:SetPoint("TOPLEFT", 380, -f2.y)
+	local crear = T:Boton(p, "Crear", 120, 22, "rojo"); crear:SetPoint("LEFT", nombre, "RIGHT", 6, 0)
+	crear:SetScript("OnClick", function()
+		local ok, e = Pf:Crear(nombre:GetText())
+		if ok then elegido = Pf:Actual(); nombre:SetText(""); nombre:ClearFocus() end
+		Hacer(ok, e)
+	end)
+	f2.y = f2.y + 40
+	f2:Titulo("Compartir", "Exporta el que usas o pega uno (Ctrl+V). Entra como perfil nuevo, sin pisar los tuyos.")
+	local marco, edit = T:Editor(p)
+	marco:SetPoint("TOPLEFT", 380, -f2.y); marco:SetWidth(350); marco:SetHeight(200)
+	local ex = T:Boton(p, "Exportar", 172, 24); ex:SetPoint("TOPLEFT", marco, "BOTTOMLEFT", 0, -6)
+	ex:SetScript("OnClick", function() edit:SetText(Pf:Exportar()); edit:SetFocus(); edit:HighlightText() end)
+	local im = T:Boton(p, "Importar", 172, 24, "rojo"); im:SetPoint("LEFT", ex, "RIGHT", 6, 0)
+	im:SetScript("OnClick", function()
+		local n, e = Pf:Importar(edit:GetText())
+		if n then edit:SetText(""); edit:ClearFocus(); Pf:Usar(n); elegido = n; A:Print("perfil «" .. n .. "» importado y puesto.") end
+		Hacer(n, e)
+	end)
+	p.Refrescar = Refrescar
+end
+
 -- ================================================================= plantillas y recibidos
 
 Pg.plantillas = function(p)

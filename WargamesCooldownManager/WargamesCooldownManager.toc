@@ -7,11 +7,13 @@
 ## X-License: Todos los derechos reservados (ver LICENCIA.txt)
 ## X-Copyright: Copyright (c) 2026 Don Arequipa - Líder de la Comunidad Wargames
 ## X-Dedicatoria: Creado por Don Arequipa - Líder de la Comunidad Wargames
-## Version: 1.0.1
+## Version: 1.1.0
 ## IconTexture: Interface\AddOns\WargamesCooldownManager\Media\Logo
+## OptionalDeps: LibSharedMedia-3.0, SharedMedia, JaidenPlus
 ## SavedVariables: WargamesCDMDB
 
 Canal.lua
+Perfiles.lua
 Core.lua
 Data\Clases.lua
 Data\Procs.lua

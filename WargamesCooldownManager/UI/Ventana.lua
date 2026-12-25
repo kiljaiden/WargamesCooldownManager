@@ -22,6 +22,7 @@ for _, x in ipairs({
 	{ clave = "barras", texto = "Barras", icono = "Interface\\Icons\\INV_Potion_51" },
 	{ clave = "colores", texto = "Colores y textos", icono = "Interface\\Icons\\INV_Misc_Gem_Pearl_04" },
 	{ clave = "general", texto = "General y alertas", icono = "Interface\\Icons\\INV_Misc_Gear_01" },
+	{ clave = "perfiles", texto = "Perfiles", icono = "Interface\\Icons\\INV_Misc_Note_02" },
 	{ cab = "Compartir" },
 	{ clave = "compartir", texto = "Importar y exportar", icono = "Interface\\Icons\\INV_Letter_15" },
 	{ clave = "enviar", texto = "Enviar y publicar", icono = "Interface\\Icons\\Spell_Arcane_PortalDalaran" },

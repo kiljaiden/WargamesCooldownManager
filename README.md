@@ -6,10 +6,10 @@
 
 Reúne en un solo bloque lo que necesitas ver en combate: habilidades, beneficios, activaciones y objetos.
 
-![versión](https://img.shields.io/badge/versión-1.0.1-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
+![versión](https://img.shields.io/badge/versión-1.1.0-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
 
 > [!NOTE]
-> **[Descargar la versión 1.0.1](https://github.com/kiljaiden/WargamesCooldownManager/releases/latest)**
+> **[Descargar la versión 1.1.0](https://github.com/kiljaiden/WargamesCooldownManager/releases/latest)**
 
 <p align="center">
   <img src="captura.png" alt="Wargames Cooldown Manager en el juego" width="900">
@@ -34,6 +34,12 @@ Reúne en un solo bloque lo que necesitas ver en combate: habilidades, beneficio
 - Varios skins y opción de crear el tuyo.
 - Distribuciones hechas o propias.
 
+### Perfiles
+
+- Cada personaje usa el suyo; crea, copia, borra o vuelve al de serie.
+- Se exportan e importan como texto. Lo importado entra como perfil nuevo y no pisa los tuyos.
+- Guardan aspecto, filas, sitios y barras; tus habilidades van por personaje.
+
 ### Compartir
 
 - Exporta e importa como texto.
@@ -49,6 +55,7 @@ Reúne en un solo bloque lo que necesitas ver en combate: habilidades, beneficio
 | `/wcdm on`, `/wcdm off` | Muestra u oculta todo |
 | `/wcdm importar` | Importa un diseño |
 | `/wcdm exportar` | Exporta el tuyo |
+| `/wcdm perfil Nombre` | Cambia de perfil |
 | `/wcdm quien` | Quién lleva el addon |
 | `/wcdm reset` | Vuelve a los valores iniciales |
 | `/wcdm ayuda` | Lista de órdenes |

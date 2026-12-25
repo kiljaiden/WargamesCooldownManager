@@ -92,11 +92,13 @@ function S:BorrarPropio(indice)
 end
 
 S.TEXTURAS = {
-	{ "wargames", "Wargames", A.MEDIA .. "bar" }, { "blizzard", "Blizzard", "Interface\TargetingFrame\UI-StatusBar" },
-	{ "plano", "Plano", "Interface\Buttons\WHITE8X8" }, { "pulida", "Pulida", "Interface\RaidFrame\Raid-Bar-Hp-Fill" },
+	{ "wargames", "Wargames", A.MEDIA .. "bar" }, { "blizzard", "Blizzard", "Interface\\TargetingFrame\\UI-StatusBar" },
+	{ "plano", "Plano", "Interface\\Buttons\\WHITE8X8" }, { "pulida", "Pulida", "Interface\\RaidFrame\\Raid-Bar-Hp-Fill" },
 }
 function S:TexturaBarra()
 	for _, t in ipairs(S.TEXTURAS) do if t[1] == A.db.texturaBarra then return t[3] end end
+	local r = A.db.texturaBarra
+	if type(r) == "string" and r:find("\\") then return r end   -- ruta de SharedMedia (la pone un perfil)
 	return S.BARRA
 end
 
