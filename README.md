@@ -11,6 +11,10 @@ Reúne en un solo bloque lo que necesitas ver en combate: habilidades, beneficio
 > [!NOTE]
 > **[Descargar la versión 1.0.1](https://github.com/kiljaiden/WargamesCooldownManager/releases/latest)**
 
+<p align="center">
+  <img src="captura.png" alt="Wargames Cooldown Manager en el juego" width="900">
+</p>
+
 ## Funciones
 
 ### Seguimiento
